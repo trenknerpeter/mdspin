@@ -102,7 +102,7 @@ Automation platforms run AI agents as multi-step scenarios. The document convers
 Trigger → Download file → Convert to Markdown → AI analysis → Action
 ```
 
-MDSpin's Make.com integration (coming soon) will fill this gap — a native module that converts documents to Markdown inside automation scenarios, before the AI module processes them.
+MDSpin's [Make.com integration](/integrations) fills this gap — a native module that converts documents to Markdown inside automation scenarios, before the AI module processes them.
 
 ### For Custom Agent Architectures
 

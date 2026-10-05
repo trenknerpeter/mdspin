@@ -12,6 +12,8 @@ export type Guide = {
   title: string
   description: string
   date: string
+  /** Set when a guide is substantively revised; drives dateModified and the sitemap. */
+  updated?: string
   author: string
   tags: string[]
   image?: string
@@ -40,6 +42,7 @@ export function getAllGuides(): GuideMeta[] {
       title: data.title ?? '',
       description: data.description ?? '',
       date: data.date ?? '',
+      updated: data.updated,
       author: data.author ?? 'MDSpin Team',
       tags: data.tags ?? [],
       image: data.image,
@@ -62,6 +65,7 @@ export function getGuideBySlug(slug: string): Guide | null {
     title: data.title ?? '',
     description: data.description ?? '',
     date: data.date ?? '',
+    updated: data.updated,
     author: data.author ?? 'MDSpin Team',
     tags: data.tags ?? [],
     image: data.image,

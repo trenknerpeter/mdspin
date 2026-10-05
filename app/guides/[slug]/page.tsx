@@ -75,6 +75,7 @@ export default async function GuidePage({ params }: Props) {
     headline: guide.title,
     description: guide.description,
     datePublished: guide.date,
+    dateModified: guide.updated ?? guide.date,
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     url: `${SITE_URL}/guides/${slug}`,
@@ -135,7 +136,7 @@ export default async function GuidePage({ params }: Props) {
               {guide.title}
             </h1>
 
-            <div className="mt-4 flex items-center gap-3 text-sm text-[#888480]">
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-[#888480]">
               <span>{guide.author}</span>
               <span className="h-0.5 w-0.5 rounded-full bg-[#4A4A46]" />
               <time dateTime={guide.date}>
@@ -145,6 +146,21 @@ export default async function GuidePage({ params }: Props) {
                   day: "numeric",
                 })}
               </time>
+              {guide.updated && (
+                <>
+                  <span className="h-0.5 w-0.5 rounded-full bg-[#4A4A46]" />
+                  <span>
+                    Updated{" "}
+                    <time dateTime={guide.updated}>
+                      {new Date(guide.updated).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </time>
+                  </span>
+                </>
+              )}
               <span className="h-0.5 w-0.5 rounded-full bg-[#4A4A46]" />
               <span>{guide.readingTime} min read</span>
             </div>

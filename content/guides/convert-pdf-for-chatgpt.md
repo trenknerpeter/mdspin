@@ -2,6 +2,7 @@
 title: "How to Convert PDFs for ChatGPT, Claude & Gemini"
 description: "Learn how to convert PDF documents into clean markdown that ChatGPT, Claude, and Gemini can actually understand. Stop losing context to messy PDF parsing."
 date: "2026-03-28"
+updated: "2026-10-05"
 author: "MDSpin Team"
 tags: ["guide", "pdf", "chatgpt", "claude", "gemini"]
 ---

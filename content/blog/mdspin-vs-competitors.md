@@ -2,6 +2,7 @@
 title: "MDSpin vs. the Competition: The Best Markdown Converter for AI in 2026"
 description: "Comparing the best markdown converters for AI: MDSpin vs MarkItDown vs Docling vs Firecrawl vs Unstructured. Find the right document-to-markdown tool for your AI workflow."
 date: "2026-03-19"
+updated: "2026-10-05"
 author: "MDSpin Team"
 tags: ["comparison", "ai"]
 ---
@@ -44,7 +45,7 @@ Firecrawl is the most well-funded player in this space, with a $14.5M Series A (
 
 **Where it falls short:** Firecrawl is designed for the public web. It has no integration with private workspace documents — Google Docs, Confluence pages, Jira tickets, email attachments. If your document is a PDF attached to an email or a Word file on your desktop, Firecrawl can't help. It also has no native Make.com, Zapier, or n8n module, and pricing escalates quickly at volume.
 
-**MDSpin comparison:** The two tools barely overlap. Firecrawl converts URLs to Markdown. MDSpin converts files to Markdown. If you're scraping the web for AI training data, use Firecrawl. If you're converting meeting agendas, project specs, reports, and presentations for your AI workflows, use MDSpin. As MDSpin expands into automation platform integration (Make.com app coming soon), it will occupy the space Firecrawl can't reach — private document conversion inside no-code workflows.
+**MDSpin comparison:** The two tools barely overlap. Firecrawl is built for crawling and scraping the web at scale. MDSpin is built for your own files — it also converts a single web page from a URL, but it isn't a crawler. If you're scraping the web for AI training data, use Firecrawl. If you're converting meeting agendas, project specs, reports, and presentations for your AI workflows, use MDSpin. With its [Make.com app](/integrations), MDSpin also covers the space Firecrawl doesn't — private document conversion inside no-code workflows.
 
 ## MDSpin vs Unstructured
 
@@ -72,7 +73,7 @@ All three major automation platforms have some Markdown handling built in. Make.
 
 **The catch:** These modules only convert raw HTML text strings to Markdown format. They do not fetch, read, or convert actual documents. They can't take a Google Doc ID and return Markdown. They can't process a PDF attachment. They handle text formatting, not document conversion.
 
-**MDSpin comparison:** This is exactly the gap MDSpin is filling. The Make.com App (coming soon) will be the first native module on any automation platform that takes a document — from Google Drive, Gmail, or direct upload — and returns clean Markdown as a usable variable in your scenario. No custom code, no external API wrangling.
+**MDSpin comparison:** This is exactly the gap MDSpin fills. The [MDSpin Make.com app](/integrations) is a native module that takes a document — an email attachment, an upload, or a file from a URL — and returns clean Markdown as a usable variable in your scenario. No custom code, no external API wrangling.
 
 ## Where MDSpin fits
 
@@ -86,15 +87,13 @@ The competitive landscape breaks into four layers:
 MDSpin sits at the intersection that nobody else occupies: **a no-code, browser-based document converter that handles the file formats knowledge workers actually use, with automation platform integration on the roadmap.**
 
 Today, MDSpin offers:
-- **8 supported formats**: PDF, DOCX, DOC, PPTX, Google Slides, Pages, RTF, TXT
+- **Documents, slides, web pages and images**: PDF, DOCX, DOC, PPTX, RTF, TXT, HTML, PNG and JPG ([full list](/formats))
 - **Zero setup**: No Python, no API keys, no deployment — just drop a file
-- **Instant ROI visibility**: See token reduction, speed gains, and cost savings for every conversion
-- **Conversion history**: Every spin is saved for signed-in users
-- **Free during Beta**: No cost to try
-
-Coming soon:
-- **Make.com App**: Native module for automation workflows
-- **Chrome Extension**: Convert files inline in ChatGPT, Claude, and Gemini
+- **Instant ROI visibility**: See estimated token reduction, speed gains, and cost savings for every conversion
+- **Knowledge Vault**: Signed-in users keep their conversions in a searchable, organized vault
+- **Free to start**: Preview without an account, or sign up free for 10 conversions a day
+- **[Make.com app](/integrations)**: Native modules for automation workflows
+- **[Chrome extension](https://chromewebstore.google.com/detail/mdspin-%E2%80%94-file-to-markdown/jmiinicnfjhndcmmiominecphddngjae)**: Convert files without leaving ChatGPT, Claude, or Gemini
 
 The document-to-Markdown problem is real, validated, and growing. The question was never whether someone would build the right tool — it was who would build it first for the right audience. MDSpin is that tool.
 

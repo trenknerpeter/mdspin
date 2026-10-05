@@ -239,7 +239,7 @@ Use [MDSpin](https://mdspin.app) to convert documents on demand. The web convert
 
 ### For Teams
 
-Standardize your team's AI workflows around Markdown input. MDSpin's Make.com integration (coming soon) will automate conversion inside no-code automation scenarios — every document gets preprocessed before it reaches an AI module.
+Standardize your team's AI workflows around Markdown input. MDSpin's [Make.com integration](/integrations) automates conversion inside no-code automation scenarios — every document gets preprocessed before it reaches an AI module.
 
 ### For Developers
 

@@ -2,6 +2,7 @@
 title: "How to Cut AI Token Costs by 40% with Better Document Formatting"
 description: "Document format is the single biggest lever for reducing AI token costs. Learn how converting to markdown before sending to LLMs can save thousands per month."
 date: "2026-03-27"
+updated: "2026-10-05"
 author: "MDSpin Team"
 tags: ["guide", "tokens", "cost-optimization", "api"]
 ---
@@ -24,11 +25,14 @@ Tokens are the units LLMs process text in. One token is roughly 4 characters or 
 
 | Model | Input Cost (per 1M tokens) | Output Cost (per 1M tokens) |
 |-------|---------------------------|----------------------------|
-| GPT-4o | $2.50 | $10.00 |
-| Claude 3.5 Sonnet | $3.00 | $15.00 |
-| GPT-4 | $30.00 | $60.00 |
-| Claude 3 Opus | $15.00 | $75.00 |
-| Gemini 1.5 Pro | $1.25 | $5.00 |
+| Claude Opus 5.5 | $4.00 | $20.00 |
+| Claude Sonnet 5.5 | $2.00 | $10.00 |
+| GPT-6 Astra | $10.00 | $50.00 |
+| GPT-6.1 Sol | $2.00 | $10.00 |
+| Gemini 3.1 Pro (preview) | $2.00 | $12.00 |
+| Gemini 3.8 Flash | $0.75 | $3.75 |
+
+*Standard-tier prices from each provider's official pricing page, checked October 2026. Gemini prices are for prompts up to 200K tokens; Google has announced Gemini 3.8 Flash rises to $1.50 input / $7.50 output on January 1, 2027.*
 
 These costs apply to every token in your input — including formatting overhead. When you feed a document with 4,000 unnecessary formatting tokens, you're paying for 4,000 tokens of noise on every single API call.
 
@@ -55,36 +59,36 @@ Markdown consistently produces the lowest token count because its syntax is mini
 
 Let's model the cost impact for a team processing documents through the API at different scales.
 
-### Scenario: 500 Documents per Month via GPT-4o
+### Scenario: 500 Documents per Month via Claude Sonnet 5.5
 
 | Format | Tokens per Doc | Monthly Tokens | Monthly Input Cost | Annual Input Cost |
 |--------|---------------|----------------|-------------------|------------------|
-| Clean Markdown | 8,350 | 4,175,000 | $10.44 | $125.25 |
-| Raw PDF text | 12,400 | 6,200,000 | $15.50 | $186.00 |
-| HTML export | 14,200 | 7,100,000 | $17.75 | $213.00 |
+| Clean Markdown | 8,350 | 4,175,000 | $8.35 | $100.20 |
+| Raw PDF text | 12,400 | 6,200,000 | $12.40 | $148.80 |
+| HTML export | 14,200 | 7,100,000 | $14.20 | $170.40 |
 
-**Savings (Markdown vs. PDF):** $5.06/month, $60.75/year with GPT-4o.
+**Savings (Markdown vs. PDF):** $4.05/month, $48.60/year with Claude Sonnet 5.5.
 
-That looks modest at GPT-4o pricing. But scale changes everything:
+That looks modest at mid-tier pricing. But model choice and scale change everything:
 
-### Scenario: 500 Documents per Month via GPT-4
-
-| Format | Monthly Tokens | Monthly Input Cost | Annual Input Cost |
-|--------|---------------|-------------------|------------------|
-| Clean Markdown | 4,175,000 | $125.25 | $1,503.00 |
-| Raw PDF text | 6,200,000 | $186.00 | $2,232.00 |
-| HTML export | 7,100,000 | $213.00 | $2,556.00 |
-
-**Savings (Markdown vs. PDF):** $60.75/month, $729/year with GPT-4.
-
-### Scenario: 5,000 Documents per Month via Claude 3.5 Sonnet
+### Scenario: 500 Documents per Month via GPT-6 Astra
 
 | Format | Monthly Tokens | Monthly Input Cost | Annual Input Cost |
 |--------|---------------|-------------------|------------------|
-| Clean Markdown | 41,750,000 | $125.25 | $1,503.00 |
-| Raw PDF text | 62,000,000 | $186.00 | $2,232.00 |
+| Clean Markdown | 4,175,000 | $41.75 | $501.00 |
+| Raw PDF text | 6,200,000 | $62.00 | $744.00 |
+| HTML export | 7,100,000 | $71.00 | $852.00 |
 
-**Savings (Markdown vs. PDF):** $60.75/month, $729/year.
+**Savings (Markdown vs. PDF):** $20.25/month, $243/year with GPT-6 Astra.
+
+### Scenario: 5,000 Documents per Month via Claude Opus 5.5
+
+| Format | Monthly Tokens | Monthly Input Cost | Annual Input Cost |
+|--------|---------------|-------------------|------------------|
+| Clean Markdown | 41,750,000 | $167.00 | $2,004.00 |
+| Raw PDF text | 62,000,000 | $248.00 | $2,976.00 |
+
+**Savings (Markdown vs. PDF):** $81/month, $972/year.
 
 These calculations only cover input tokens. When the AI generates responses based on cleaner input, the output quality improves too — fewer clarifying follow-ups, fewer retries due to errors, fewer wasted output tokens on responses based on garbled data.
 
@@ -114,11 +118,11 @@ Markdown also eliminates entire categories of noise that other formats carry:
 
 ### For Individual Use
 
-Use [MDSpin](https://mdspin.app) to convert documents before pasting into ChatGPT, Claude, or Gemini. The web converter shows you the exact token reduction for each file, so you can see the impact immediately.
+Use [MDSpin](https://mdspin.app) to convert documents before pasting into ChatGPT, Claude, or Gemini. The web converter shows an estimate of the token reduction for each file, so you can see the impact immediately.
 
 ### For Team Workflows
 
-When your team processes documents through shared AI workflows, standardize on Markdown as the input format. MDSpin's Make.com integration (coming soon) will automate conversion inside automation scenarios — every document gets converted before it reaches an AI module.
+When your team processes documents through shared AI workflows, standardize on Markdown as the input format. MDSpin's [Make.com integration](/integrations) automates conversion inside automation scenarios — every document gets converted before it reaches an AI module.
 
 ### For Developers and API Users
 

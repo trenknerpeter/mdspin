@@ -146,7 +146,7 @@ MDSpin converts PDF, DOCX, PPTX, and other [supported formats](/formats) to clea
 - Token overhead is minimized, maximizing context window utilization
 - Conversion is fast enough to process documents at ingestion time
 
-For individual documents, the web converter at [mdspin.app](https://mdspin.app) handles conversion instantly. For automated pipelines, MDSpin's Make.com integration (coming soon) will enable document conversion as a step in automation workflows.
+For individual documents, the web converter at [mdspin.app](https://mdspin.app) handles conversion instantly. For automated pipelines, MDSpin's [Make.com integration](/integrations) adds document conversion as a step in automation workflows.
 
 ## Start Building Better RAG
 
