@@ -136,6 +136,8 @@ Markdown conversion improves results across every major AI platform:
 
 MDSpin converts more than just PDFs. The same quality improvement applies to other formats. See [how to use Word documents with ChatGPT & Claude](/guides/use-word-documents-with-chatgpt) and [how to use a PowerPoint deck with ChatGPT & Claude](/guides/use-powerpoint-with-chatgpt), or our [complete list of supported formats](/formats).
 
+If ChatGPT refuses your PDF outright, or says "No text could be extracted from this file", see [why ChatGPT can't read your PDF and how to fix it](/guides/chatgpt-cant-read-pdf). Want your PDFs as editable notes instead? Here's [how to get PDFs into Obsidian or Notion as Markdown](/guides/pdf-to-markdown-obsidian-notion).
+
 Loading documents into NotebookLM, a Claude Project or a custom GPT? Read [how to prepare documents for AI knowledge tools](/guides/prepare-documents-for-notebooklm-claude-projects). It covers each tool's file limits and how to merge files to stay under them.
 
 For teams building RAG pipelines, Markdown conversion is especially impactful — clean Markdown produces better chunks, better embeddings, and better retrieval. Read our guide on [why Markdown is the best format for RAG pipelines](/guides/markdown-for-rag).

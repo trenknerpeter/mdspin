@@ -67,6 +67,7 @@ export default async function GuidePage({ params }: Props) {
     "convert-pdf-for-chatgpt",
     "reduce-ai-token-costs",
     "extract-text-from-screenshot-for-chatgpt",
+    "pdf-to-markdown-obsidian-notion",
   ].includes(slug)
 
   const jsonLd = {
