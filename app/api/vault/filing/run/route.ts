@@ -17,7 +17,6 @@ export const runtime = "nodejs"
 export const maxDuration = 60
 
 const WEBHOOK_URL = process.env.MAKE_FILING_WEBHOOK_URL
-const WEBHOOK_SECRET = process.env.MAKE_FILING_SECRET ?? ""
 const MAX_IDS = 10
 const DEFAULT_LIMIT = 5
 const MAX_LIMIT = 20
@@ -90,7 +89,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const deps = { webhookUrl: WEBHOOK_URL, webhookSecret: WEBHOOK_SECRET }
+    const deps = { webhookUrl: WEBHOOK_URL }
     for (const row of rows) {
       const doc: ClassifiableDoc = {
         id: row.id,

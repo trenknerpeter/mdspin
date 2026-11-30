@@ -82,7 +82,6 @@ const decisionBody = (id: string, json: unknown) => `${id}${FILING_DELIMITER}${J
 
 const deps = (fetchImpl: unknown, repoName: string | null = null) => ({
   webhookUrl: "https://hook.example.com/filing",
-  webhookSecret: "s3cret",
   fetchImpl: fetchImpl as typeof fetch,
   repoName,
   now: () => "2026-09-23T00:00:00.000Z",

@@ -30,7 +30,6 @@ export type SummaryFailureReason = "webhook_error" | "unparseable_response" | "n
 
 export interface SummarizeDeps {
   webhookUrl: string
-  webhookSecret: string
   /** Injected in tests; defaults to global fetch. */
   fetchImpl?: typeof fetch
   maxWords?: number
@@ -77,7 +76,7 @@ export async function summarizeAndStoreDocument(
   try {
     const res = await doFetch(deps.webhookUrl, {
       method: "POST",
-      headers: makeWebhookHeaders(deps.webhookSecret),
+      headers: makeWebhookHeaders(),
       body: JSON.stringify({ maxWords: request.maxWords, docs: request.docs }),
     })
     if (!res.ok) {

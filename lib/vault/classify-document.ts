@@ -33,7 +33,6 @@ export type FilingOutcome = "filed" | "flagged" | "failed"
 
 export interface ClassifyDeps {
   webhookUrl: string
-  webhookSecret: string
   /** GitHub repo name for this doc's connection, e.g. "acme-handbook" -- looked up by the
    *  caller from source_connections.config.repo. Null skips straight to the LLM step
    *  (nothing to path-match against). */
@@ -100,7 +99,7 @@ export async function classifyAndStoreDocument(
   try {
     const res = await doFetch(deps.webhookUrl, {
       method: "POST",
-      headers: makeWebhookHeaders(deps.webhookSecret),
+      headers: makeWebhookHeaders(),
       body: JSON.stringify(payload),
     })
     if (!res.ok) {

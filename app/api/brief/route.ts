@@ -18,7 +18,6 @@ export const runtime = "nodejs"
 export const maxDuration = 60 // LLM synthesis latency
 
 const WEBHOOK_URL = process.env.MAKE_BRIEF_WEBHOOK_URL
-const WEBHOOK_SECRET = process.env.MAKE_BRIEF_SECRET ?? ""
 const MAX_RELATED = 5
 
 export async function POST(req: NextRequest) {
@@ -97,7 +96,7 @@ export async function POST(req: NextRequest) {
   try {
     makeRes = await fetch(WEBHOOK_URL, {
       method: "POST",
-      headers: makeWebhookHeaders(WEBHOOK_SECRET),
+      headers: makeWebhookHeaders(),
       body: JSON.stringify(payload),
     })
   } catch {

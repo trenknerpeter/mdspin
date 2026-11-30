@@ -21,7 +21,6 @@ export const runtime = "nodejs"
 export const maxDuration = 60
 
 const WEBHOOK_URL = process.env.MAKE_SUMMARY_WEBHOOK_URL
-const WEBHOOK_SECRET = process.env.MAKE_SUMMARY_SECRET ?? ""
 const MAX_IDS = 10
 const DEFAULT_LIMIT = 5
 const MAX_LIMIT = 20
@@ -70,7 +69,7 @@ export async function POST(req: NextRequest) {
     docs = (data ?? []) as SummarizableDoc[]
   }
 
-  const deps = { webhookUrl: WEBHOOK_URL, webhookSecret: WEBHOOK_SECRET }
+  const deps = { webhookUrl: WEBHOOK_URL }
   const results = []
   for (const doc of docs) {
     results.push(await summarizeAndStoreDocument(supabase, doc, deps))

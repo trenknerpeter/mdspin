@@ -151,7 +151,6 @@ async function handlePush(payload: GitHubPushPayload & { repository: { id: numbe
     for (const doc of (claimed ?? []) as Array<{ id: string; title: string | null; filename: string; markdown_text: string | null }>) {
       await summarizeAndStoreDocument(admin, doc, {
         webhookUrl,
-        webhookSecret: process.env.MAKE_SUMMARY_SECRET ?? "",
       })
     }
   }
@@ -184,7 +183,7 @@ async function handlePush(payload: GitHubPushPayload & { repository: { id: numbe
         .eq("user_id", connection.user_id)
         .is("parent_id", null)
       const candidates: FilingCandidateProject[] = (projectRows ?? []) as FilingCandidateProject[]
-      const filingDeps = { webhookUrl: filingWebhookUrl, webhookSecret: process.env.MAKE_FILING_SECRET ?? "", repoName: cfg.repo }
+      const filingDeps = { webhookUrl: filingWebhookUrl, repoName: cfg.repo }
       for (const row of claimedRows) {
         const doc: ClassifiableDoc = { ...row }
         await classifyAndStoreDocument(admin, doc, candidates, filingDeps)

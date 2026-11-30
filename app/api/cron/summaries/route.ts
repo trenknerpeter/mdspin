@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
   }
   const docs = (data ?? []) as SummarizableDoc[]
 
-  const deps = { webhookUrl, webhookSecret: process.env.MAKE_SUMMARY_SECRET ?? "" }
+  const deps = { webhookUrl }
   const results = []
   for (const doc of docs) {
     results.push(await summarizeAndStoreDocument(supabase, doc, deps))

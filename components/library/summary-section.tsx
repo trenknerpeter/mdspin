@@ -7,9 +7,9 @@ import { InfoTooltip } from "@/components/library/info-tooltip"
 import type { SummaryStatus } from "@/lib/vault/summary"
 
 // Plain-language mapping for the typed failure reasons lib/vault/summarize-document.ts
-// returns. "Rejected the request" is the shared-secret case specifically: a Make filter
-// that blocks a call still answers HTTP 200 with the body "Accepted", so this is what a
-// mismatched MAKE_SUMMARY_SECRET looks like from here.
+// returns. "Rejected the request" is what a Make filter blocking the call looks like
+// (HTTP 200 with the body "Accepted"). A wrong MAKE_WEBHOOK_API_KEY shows up as
+// webhook_error instead, because Make answers 401 before the scenario runs.
 const FAILURE_MESSAGES: Record<string, string> = {
   webhook_error: "The summary service returned an error. Try again.",
   unparseable_response: "The summary service rejected the request — check the shared secret.",
