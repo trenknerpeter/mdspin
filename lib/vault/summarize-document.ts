@@ -10,6 +10,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { assembleSummaryPayload, parseSummaryResponse, nextSummaryStatus } from "./summary"
+import { makeWebhookHeaders } from "./make-webhook-headers"
 
 export interface SummarizableDoc {
   id: string
@@ -76,7 +77,7 @@ export async function summarizeAndStoreDocument(
   try {
     const res = await doFetch(deps.webhookUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-mdspin-secret": deps.webhookSecret },
+      headers: makeWebhookHeaders(deps.webhookSecret),
       body: JSON.stringify({ maxWords: request.maxWords, docs: request.docs }),
     })
     if (!res.ok) {

@@ -80,13 +80,16 @@ describe("summarizeAndStoreDocument", () => {
     expect(db.updates[0].eq).toEqual(["id", doc.id])
   })
 
-  it("sends the shared secret and exactly one document per call", async () => {
+  it("sends the Make API key, the shared secret and exactly one document per call", async () => {
+    vi.stubEnv("MAKE_WEBHOOK_API_KEY", "make-key")
     const fetchImpl = vi.fn(async () => okResponse(goodBody))
     await summarizeAndStoreDocument(new FakeSupabase() as never, doc, deps(fetchImpl))
 
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit]
     expect(url).toBe("https://hook.example.com/abc")
     expect((init.headers as Record<string, string>)["x-mdspin-secret"]).toBe("s3cret")
+    expect((init.headers as Record<string, string>)["x-make-apikey"]).toBe("make-key")
+    vi.unstubAllEnvs()
     const body = JSON.parse(init.body as string)
     // The Make scenario handles exactly one doc per call — batching would need an
     // Iterator + Aggregator on the Make side. See SUMMARY_BATCH_SIZE in lib/vault/limits.ts.

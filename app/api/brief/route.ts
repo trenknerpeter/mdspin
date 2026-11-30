@@ -12,6 +12,7 @@ import {
   CLUSTER_DOC_CAP,
   type ClusterDoc,
 } from "@/lib/brief"
+import { makeWebhookHeaders } from "@/lib/vault/make-webhook-headers"
 
 export const runtime = "nodejs"
 export const maxDuration = 60 // LLM synthesis latency
@@ -96,7 +97,7 @@ export async function POST(req: NextRequest) {
   try {
     makeRes = await fetch(WEBHOOK_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-mdspin-secret": WEBHOOK_SECRET },
+      headers: makeWebhookHeaders(WEBHOOK_SECRET),
       body: JSON.stringify(payload),
     })
   } catch {

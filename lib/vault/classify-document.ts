@@ -19,6 +19,7 @@ import {
   type FilingCandidateProject,
   type FilingSourceDoc,
 } from "./filing"
+import { makeWebhookHeaders } from "./make-webhook-headers"
 
 export interface ClassifiableDoc extends FilingSourceDoc {
   user_id: string
@@ -99,7 +100,7 @@ export async function classifyAndStoreDocument(
   try {
     const res = await doFetch(deps.webhookUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-mdspin-secret": deps.webhookSecret },
+      headers: makeWebhookHeaders(deps.webhookSecret),
       body: JSON.stringify(payload),
     })
     if (!res.ok) {
